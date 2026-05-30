@@ -6,7 +6,7 @@ import { dummyMesajlar } from "../constants";
 import Features  from "../components/features";
 import Voice from '@react-native-community/voice';
 import Tts from 'react-native-tts';
-
+import { apiCall } from '../api/openAI';
 const HomeScreen = () => {
     const [messages,setMessages] = useState(dummyMesajlar);
     const [loading,setLoading] = useState(false)
@@ -14,6 +14,21 @@ const HomeScreen = () => {
     const [speaking, setSpeaking] = useState(false)
     const [result, setResult] = useState("")
     const ScrollViewRef = useRef()
+
+    const startTextToSpeech = message => {
+      if (!message?.content) {
+        return
+      }
+
+      if (!message.content.includes("https") && !message.content.includes("data:image/png;base64")) {
+        setSpeaking(true)
+        Tts.speak(message.content, {
+           iosVoiceId: 'com.apple.ttsbundle.Moira-compact',
+          rate: 0.5,
+        })
+      }
+    }
+
   const startRecording = async () => {
 
     try {
@@ -55,6 +70,15 @@ const HomeScreen = () => {
 
       apiCall(result.trim(), newMessages).then(res => {
          console.log("api verisi; ", res)
+         setLoading(false)
+         if (res.success) {
+          setMessages([...res.data])
+          updateScrollView()
+          setResult("")
+          startTextToSpeech(res.data[res.data.length - 1])
+         } else {
+          Alert.alert("Hata", res.msg)
+         }
       })
     }
   }
@@ -108,7 +132,7 @@ const HomeScreen = () => {
 
        const clear = () => {
     setMessages([])
-    Tts.stop()
+    Tts.stop(false)
   }
 
   return (
@@ -127,11 +151,11 @@ const HomeScreen = () => {
             </Text>
             <View style={{height: hp(58)}} className='bg-neutral-200 rounded-3xl p-4'>
 
-              <ScrollView   ref={ScrollViewRef} showsHorizontalScrollIndicator={false} contentContainerStyle={{gap: hp(2)}}>
+              <ScrollView   ref={ScrollViewRef} bounce={false}showsHorizontalScrollIndicator={false} contentContainerStyle={{gap: hp(2)}}>
                 {
                   messages.map((message,index) =>{
                     if ( message.role == "assistant") {
-                     if(message.content.includes("https")) {
+                         if (message.content.includes("https") || message.content.includes("data:image/png;base64")) {
                       //ai resmi
                       return (
                         <View key={index} className='flex-row justify-start'>

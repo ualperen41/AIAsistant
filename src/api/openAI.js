@@ -21,7 +21,7 @@ const chatGptEndpoint = "https://api.openai.com/v1/responses"
 
 const dalleEndpoint = "https://api.openai.com/v1/images/generations"
 
-export const apiiCall = async(prompt, messages = []) => {
+export const apiCall = async(prompt, messages = []) => {
     try {
         const res = await client.post(chatGptEndpoint, {
             model: "gpt-5-mini",
@@ -86,6 +86,55 @@ const chatgptApiCall = async (prompt, messages = []) => {
         return{
             success: false,
             msg: error.response?.data?.message || error.message
+        }
+        
+    }
+}
+
+const dalleApiCall = async (prompt, messages = []) => {
+    try {
+        const updateMessages = [
+            ...messages
+        ]
+
+        const res = await client.post(dalleEndpoint, {
+            model:"gpt-image-1",
+            prompt,
+            n:1,
+            size:"1024x1024"
+        })
+
+        const imageBase64 = res?.data?.data?.[0]?.b64_json
+
+        if(!imageBase64) {
+            return {
+                success:false,
+                msg:"gorsel alınamadı"
+            }
+        }
+
+        console.log("resim için alinan url:", imageBase64);
+
+        const imageUri = `data:image/png;base64,${imageBase64}`
+
+        console.log("imageUri base64 olarak alindi", imageUri);
+
+        messages.push({
+            role:"assistant",
+            content:imageUri
+        })
+        
+        return {
+            success:true,
+            data:messages
+        }
+        
+    } catch (error) {
+        console.log("error", error.response?.data || error.message);
+
+        return {
+            success:false,
+            msg:error.response?.data?.error?.message || error.me
         }
         
     }
