@@ -56,5 +56,9 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+<string>Konuşmanızı metne çevirebilmek için mikrofon izni gerekiyor.</string>
+<key>NSSpeechRecognitionUsageDescription</key>
+<string>Konuşmanızı algılayabilmek için ses tanıma izni gerekiyor.</string>
 </dict>
 </plist>
