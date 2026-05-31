@@ -39,6 +39,8 @@
 	<string>Mikrofon ses tanıma için kullanılacak</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Ses tanıma özelliği için izin gerekiyor</string>
+	<key>Privacy-Microphone Usage Description</key>
+	<string>YES</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
