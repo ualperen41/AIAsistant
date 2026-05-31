@@ -1,12 +1,15 @@
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 import { dummyMesajlar } from "../constants";
 import Features  from "../components/features";
-import Voice from '@react-native-community/voice';
+import Voice from '@dev-amirzubair/react-native-voice';
 import Tts from 'react-native-tts';
 import { apiCall } from '../api/openAI';
+import { ensureSpeechPermissions, getSpeechErrorMessage } from '../utils/speechPermissions';
+import { prepareVoiceSession, startVoiceWithLocaleFallback } from '../utils/voiceRecording';
+
 const HomeScreen = () => {
     const [messages,setMessages] = useState(dummyMesajlar);
     const [loading,setLoading] = useState(false)
@@ -30,16 +33,34 @@ const HomeScreen = () => {
     }
 
   const startRecording = async () => {
-
     try {
+      const permitted = await ensureSpeechPermissions()
+      if (!permitted) {
+        return
+      }
 
+      const available = await Voice.isAvailable()
+      if (!available) {
+        Alert.alert(
+          'Ses tanıma kullanılamıyor',
+          'Konuşma tanıma izni verilmedi veya cihazda kullanılamıyor. iOS simülatöründe ses tanıma çalışmaz; gerçek iPhone kullanın.',
+        )
+        return
+      }
+
+      if (speaking) {
+        Tts.stop()
+        setSpeaking(false)
+      }
+
+      await prepareVoiceSession()
       setRecording(true)
-      setSpeaking(true)
-
-      await Voice.start("tr-TR")
+      const locale = await startVoiceWithLocaleFallback()
+      console.log('Voice started with locale:', locale)
     } catch (error) {
-      console.log(error)
+      console.log('startRecording:', error)
       setRecording(false)
+      Alert.alert('Kayıt hatası', getSpeechErrorMessage(error))
     }
   }
 
@@ -47,13 +68,23 @@ const HomeScreen = () => {
     try {
       await Voice.stop()
       setRecording(false)
-      setSpeaking(false)
 
       fetchResponse()
-
-      //veriyi cek az sonra
     } catch (error) {
-      console.log(error)
+      console.log('stopRecording:', error)
+      setRecording(false)
+    }
+  }
+
+  const stopSpeaking = async () => {
+    try {
+      Tts.stop()
+      if (recording) {
+        await Voice.cancel()
+      }
+    } catch (error) {
+      console.log('stopSpeaking:', error)
+    } finally {
       setRecording(false)
       setSpeaking(false)
     }
@@ -63,7 +94,7 @@ const HomeScreen = () => {
     if (result.trim().length > 0) {
       let newMessages = [...messages]
       newMessages.push({role: "user", content: result.trim()})
-      setMessages({...newMessages})
+      setMessages([...newMessages])
 
       updateScrollView()
       setLoading(true)
@@ -89,18 +120,19 @@ const HomeScreen = () => {
     }, 1000)
   }
 
-    const speechStartHandler = e => {
+    const speechStartHandler = () => {
     console.log("speechStartHandler")
   }
-  const speechEndHandler = e => {
+  const speechEndHandler = () => {
     setRecording(false)
     console.log("speechEndHandler")
   }
   const speechResultsHandler = e => {
-    const text = e.value[0]
-    console.log(text)
-    //veriyi ata az sonra
-    setResult(text)
+    const text = e.value?.[0]
+    if (text) {
+      console.log(text)
+      setResult(text)
+    }
     console.log("speechResultsHandler")
   }
 
@@ -108,6 +140,7 @@ const HomeScreen = () => {
   console.log("speechError: ", e.error)
   setRecording(false)
   setSpeaking(false)
+  Alert.alert('Ses tanıma hatası', getSpeechErrorMessage(e.error))
 }
 
   useEffect(() => {
@@ -115,6 +148,10 @@ const HomeScreen = () => {
     Voice.onSpeechEnd = speechEndHandler;
     Voice.onSpeechResults = speechResultsHandler;
     Voice.onSpeechError = speechErrorHandler;
+
+    Voice.isAvailable()
+      .then(avail => console.log('Voice available:', avail))
+      .catch(err => console.log('Voice isAvailable error:', err))
 
       Tts.addEventListener('tts-start', (event) => console.log("start", event));
     Tts.addEventListener('tts-progress', (event) => console.log("progress", event));
@@ -124,15 +161,14 @@ const HomeScreen = () => {
     });
     Tts.addEventListener('tts-cancel', (event) => console.log("cancel", event));
 
-
     return () => {
       Voice.destroy().then(Voice.removeAllListeners)
     }
      }, [])
 
-       const clear = () => {
+  const clear = () => {
     setMessages([])
-    Tts.stop(false)
+    Tts.stop?.()
   }
 
   return (
@@ -213,11 +249,11 @@ const HomeScreen = () => {
                   />
                 </TouchableOpacity>
               ) : (
-                <TouchableOpacity onPress={startRecording}>
+                <TouchableOpacity onPress={startRecording} disabled={speaking}>
                   <Image
                     className='rounded-full'
                     source={require('../../assets/images/recordingicon.png')}
-                    style={{ width: hp(10), height: hp(10) }}
+                    style={{ width: hp(10), height: hp(10), opacity: speaking ? 0.5 : 1 }}
                   />
                 </TouchableOpacity>
               )
@@ -233,11 +269,11 @@ const HomeScreen = () => {
             )
           }
           {
-            speaking && (
+            (speaking || recording) && (
               <TouchableOpacity
                 
                 className='bg-red-400 rounded-3xl p-2 absolute left-10'
-              onPress={stopRecording} >
+              onPress={stopSpeaking} >
                 <Text className='text-white font-semibold'> Durdur </Text>
               </TouchableOpacity>
             )
@@ -252,4 +288,3 @@ const HomeScreen = () => {
 }
 
 export default HomeScreen
-
