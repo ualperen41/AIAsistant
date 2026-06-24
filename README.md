@@ -1,97 +1,183 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🤖 UdemigGPT - AI Voice Assistant
 
-# Getting Started
+An AI-powered mobile assistant built with **React Native CLI**. Users can chat with AI using voice or text, receive spoken responses, and generate images through a simple and modern interface.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 📱 Preview
 
-## Step 1: Start Metro
+![](./gpt.gif)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## ✨ Features
 
-```sh
-# Using npm
-npm start
+- 🎤 Voice recognition
+- 💬 AI text conversation
+- 🔊 Text-to-Speech (TTS)
+- 🖼️ AI image generation
+- 📱 Modern and responsive UI
+- ⚡ Fast navigation with React Navigation
+- 🎨 Styled using NativeWind (Tailwind CSS)
 
-# OR using Yarn
-yarn start
+---
+
+## 🚀 Tech Stack
+
+| Technology | Version |
+|------------|----------|
+| React Native | 0.85.3 |
+| React | 19 |
+| React Navigation | 7 |
+| NativeWind | 4 |
+| Axios | Latest |
+| React Native Voice | 1.0.4 |
+| React Native TTS | 4.1.1 |
+
+---
+
+## 📦 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/yourusername/UdemigGPT.git
 ```
 
-## Step 2: Build and run your app
+Navigate into the project
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+cd UdemigGPT
+```
 
-### Android
+Install dependencies
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npm install
 ```
 
 ### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+cd ios
+pod install
+cd ..
 ```
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
+## ▶️ Running the Project
+
+Start Metro
+
+```bash
+npm start
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Run on Android
 
-```sh
-# Using npm
+```bash
+npm run android
+```
+
+Run on iOS
+
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📂 Project Structure
 
-## Step 3: Modify your app
+```
+UdemigGPT
+│
+├── src
+│   ├── components
+│   ├── screens
+│   ├── navigation
+│   ├── services
+│   ├── hooks
+│   └── utils
+│
+├── assets
+├── android
+├── ios
+└── App.tsx
+```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 📚 Dependencies
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- React Native CLI
+- React Navigation
+- NativeWind
+- Axios
+- React Native Voice
+- React Native TTS
+- React Native Reanimated
+- React Native Gesture Handler
+- React Native Safe Area Context
+- React Native Screens
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+---
 
-## Congratulations! :tada:
+## 🎯 Roadmap
 
-You've successfully run and modified your React Native App. :partying_face:
+- ✅ Voice commands
+- ✅ AI chat interface
+- ✅ Image generation
+- ✅ Text-to-Speech
 
-### Now what?
+### Upcoming Features
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- 🔐 Authentication
+- 💾 Chat history
+- 🌙 Dark mode
+- 📎 Image upload support
+- 🎙️ Continuous voice conversation
+- ☁️ Cloud synchronization
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
 
-# Learn More
 
-To learn more about React Native, take a look at the following resources:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the project
+
+2. Create a feature branch
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Commit your changes
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push the branch
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+<p align="center">
+Built with ❤️ using React Native CLI, NativeWind and OpenAI APIs.
+</p>
